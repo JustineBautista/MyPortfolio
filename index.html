@@ -25,42 +25,39 @@
 <section id="contact"><div class="page contact">
 <div><h2 class="big">LET’S WORK<br>TOGETHER <i>✦</i></h2><p class="muted">Open to freelance projects and part-time or remote developer roles.</p>
 <ul class="info"><li><a href="mailto:jstn080705@gmail.com">jstn080705@gmail.com</a></li><li><a href="tel:+639691804105">0969 180 4105</a></li><li><a href="https://github.com/JustineBautista">github.com/JustineBautista</a></li><li><a href="https://www.linkedin.com/in/justine-bautista-642315285/">LinkedIn</a></li><li>Alfonso, Cavite, Philippines</li></ul></div>
-<form class="form" id="contactForm">
+<form class="form" id="contactForm" action="https://formspree.io/f/mvkrdzgg" method="POST">
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="fname">Name</label>
-                  <input type="text" id="fname" name="name" class="form-field" placeholder="Your Name" required>
+                  <input type="text" id="fname" name="name" class="form-field" placeholder="Your Name" required data-fs-field>
+                  <span class="form-error" data-fs-error="name"></span>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="femail">Email</label>
-                  <input type="email" id="femail" name="email" class="form-field" placeholder="your@email.com" required>
+                  <input type="email" id="femail" name="email" class="form-field" placeholder="your@email.com" required data-fs-field>
+                  <span class="form-error" data-fs-error="email"></span>
                 </div>
               </div>
               <div class="form-group">
                 <label class="form-label" for="fsubject">Subject</label>
-                <input type="text" id="fsubject" name="subject" class="form-field" placeholder="What's this about?" required>
+                <input type="text" id="fsubject" name="subject" class="form-field" placeholder="What's this about?" required data-fs-field>
+                <span class="form-error" data-fs-error="subject"></span>
               </div>
               <div class="form-group">
                 <label class="form-label" for="fmessage">Message</label>
                 <textarea id="fmessage" name="message" class="form-field" placeholder="Tell me about your project..."
-                  required></textarea>
+                  required data-fs-field></textarea>
+                <span class="form-error" data-fs-error="message"></span>
               </div>
-              <button type="submit" class="form-btn" id="formSubmitBtn">Send message</button>
-            <p id="status" role="status"></p></form>
+              <button type="submit" class="form-btn" id="formSubmitBtn" data-fs-submit-btn>Send message</button>
+              <div class="form-success" data-fs-success role="status"></div>
+              <div class="form-error" data-fs-error role="alert"></div>
+            </form>
 </div></section></main>
 <footer>© 2026 Justine Bautista</footer>
 <script>
-document.getElementById('contactForm').addEventListener('submit', async function (ev) {
-  ev.preventDefault();
-  var f = ev.target, b = f.querySelector('button'), s = document.getElementById('status');
-  if (!f.reportValidity()) return;
-  b.disabled = true; s.textContent = 'Sending…';
-  try {
-    var r = await fetch('https://formspree.io/f/xvzzooew', { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw new Error();
-    f.reset(); s.textContent = 'Message sent. Thank you!';
-  } catch (err) { s.textContent = 'Could not send. Please email me directly.'; }
-  b.disabled = false;
-});
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contactForm', formId: 'mvkrdzgg' });
 </script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body></html>
