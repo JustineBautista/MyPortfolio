@@ -1,5 +1,3 @@
-# Justine Bautista — Portfolio
+# Justine Bautista 
 
-Static portfolio site (HTML + CSS). Contact form via Formspree.
-
-Hero photo: `assets/photo.png` (background removed).
+https://justinebautista.github.io/MyPortfolio/
